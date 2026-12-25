@@ -10,56 +10,27 @@ import java.util.Set;
  * the class (add "extends", change "implements"), and you may delete any method below that
  * the class inherits from another class after your changes.
  */
-public class StealthCruiser implements Spaceship {
+public class StealthCruiser extends Fighter {
+	private static  int cruiserCounter =0;
+	private static final int PRICE_PER_CLOAKING_DEVICE= 50;
 
 	public StealthCruiser(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons) {
-		// TODO (Question 2): implement
+		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
+		cruiserCounter++;
+
 	}
 
 	// Creates a stealth cruiser with the standard weapons (see the assignment document)
 	public StealthCruiser(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers) {
-		// TODO (Question 2): implement
+		this(name, commissionYear, maximalSpeed, crewMembers, List.of(new Weapon("Laser Cannons", 10, 100)));
 	}
 
-	@Override
-	public String getName() {
-		// TODO (Question 2): implement
-		return null;
-	}
 
-	@Override
-	public int getCommissionYear() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public float getMaximalSpeed() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public int getFirePower() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public Set<? extends CrewMember> getCrewMembers() {
-		// TODO (Question 2): implement
-		return null;
-	}
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		// TODO (Question 2): implement
-		return 0;
+		return super.getAnnualMaintenanceCost() + cruiserCounter * PRICE_PER_CLOAKING_DEVICE;
 	}
 
-	// The weapons that are installed on the ship
-	public List<Weapon> getWeapon() {
-		// TODO (Question 2): implement
-		return null;
-	}
+	
 }

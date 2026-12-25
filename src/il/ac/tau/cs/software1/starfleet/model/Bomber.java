@@ -10,57 +10,26 @@ import java.util.Set;
  * the class (add "extends", change "implements"), and you may delete any method below that
  * the class inherits from another class after your changes.
  */
-public class Bomber implements Spaceship {
+public class Bomber extends myAbstractBattleShip {
+	private static final int BASE_COST= 5000;
+	private int numberOfTechnicians;
 
 	public Bomber(String name, int commissionYear, float maximalSpeed, Set<CrewMember> crewMembers, List<Weapon> weapons, int numberOfTechnicians) {
-		// TODO (Question 2): implement
+		super(name, commissionYear, maximalSpeed, crewMembers, weapons);
+		this.numberOfTechnicians=numberOfTechnicians;
 	}
 
-	@Override
-	public String getName() {
-		// TODO (Question 2): implement
-		return null;
-	}
-
-	@Override
-	public int getCommissionYear() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public float getMaximalSpeed() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public int getFirePower() {
-		// TODO (Question 2): implement
-		return 0;
-	}
-
-	@Override
-	public Set<? extends CrewMember> getCrewMembers() {
-		// TODO (Question 2): implement
-		return null;
-	}
+	
 
 	@Override
 	public int getAnnualMaintenanceCost() {
-		// TODO (Question 2): implement
-		return 0;
+		 return BASE_COST + (getWeaponsCost() * (10-numberOfTechnicians)) / 10;
+		 
 	}
 
-	// The weapons that are installed on the ship
-	public List<Weapon> getWeapon() {
-		// TODO (Question 2): implement
-		return null;
-	}
-
+	
 	// The number of technicians on the ship (between 0 and 5)
 	public int getNumberOfTechnicians() {
-		// TODO (Question 2): implement
-		return 0;
+		return numberOfTechnicians;
 	}
 }
