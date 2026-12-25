@@ -7,15 +7,15 @@ package il.ac.tau.cs.software1.starfleet.model;
  * Do not change the header of this class.
  */
 public class Officer extends CrewWoman {
+	private OfficerRank rank;
 
 	public Officer(String name, int age, int yearsInService, OfficerRank rank) {
 		super(age, yearsInService, name);
-		// TODO (Question 1): implement
+		this.rank = rank;
 	}
 
 	// The rank of the officer
 	public OfficerRank getRank() {
-		// TODO (Question 1): implement
-		return null;
+		return rank;
 	}
 }
