@@ -32,4 +32,12 @@ public class Bomber extends myAbstractBattleShip {
 	public int getNumberOfTechnicians() {
 		return numberOfTechnicians;
 	}
+
+	@Override
+	public String toString()
+	{
+		String str = super.toString();
+		str += "\n\tNumberOfTechnicians=" + numberOfTechnicians;
+		return str;
+	}
 }
