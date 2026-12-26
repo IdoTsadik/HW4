@@ -113,7 +113,7 @@ public class StarfleetManager {
 	 * This method is given to you as well, but it has a bug: see Question 10.
 	 */
 	public static float getAverageAgeOfFleetOfficers(Collection<Spaceship> fleet) {
-		int sumOfAges = 0;
+		int sumOfAges = 0;  
 		int numberOfOfficers = 0;
 		for (Spaceship ship : fleet) {
 			for (CrewMember crewMember : ship.getCrewMembers()) {
@@ -123,7 +123,7 @@ public class StarfleetManager {
 				}
 			}
 		}
-		return sumOfAges / numberOfOfficers;
+		return (float) sumOfAges / numberOfOfficers;// fixed- changed from int to float
 	}
 
 	/*
