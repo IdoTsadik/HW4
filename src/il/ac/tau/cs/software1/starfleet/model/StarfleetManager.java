@@ -5,6 +5,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.ArrayList;      
+import java.util.Collections;    
 
 
 public class StarfleetManager {
@@ -15,8 +17,25 @@ public class StarfleetManager {
 	 * name
 	 */
 	public static List<String> getShipDescriptionsSortedByFirePowerAndCommissionYear (Collection<Spaceship> fleet) {
-		// TODO (Question 4): implement
-		return null;
+
+		List<Spaceship> copyFleet = new ArrayList<>(fleet);
+		Collections.sort(copyFleet,(a,b) -> {
+			 Spaceship shipA = a;
+			 Spaceship shipB = b;
+			 if (shipA.getFirePower() > shipB.getFirePower()){return -1;}	 
+			 if (shipB.getFirePower() > shipA.getFirePower()) {return 1;}
+			 
+			 if (shipA.getCommissionYear() > shipB.getCommissionYear()) {return -1;}
+			 if (shipB.getCommissionYear() > shipA.getCommissionYear()) {return 1;}
+
+			 return shipA.getName().compareTo(shipB.getName());
+		});
+		List<String> strList = new ArrayList<>();
+		for (Spaceship ship : copyFleet)
+		{
+			strList.add(ship.toString());
+		}
+		return strList;
 	}
 
 	/**
